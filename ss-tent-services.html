@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.S Tent Services | Salempur, Deoria UP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --ink:       #0f0c0a;
+  --surface:   #faf7f2;
+  --muted:     #f2ede4;
+  --gold:      #c09a3a;
+  --gold-lt:   #e0b84a;
+  --gold-pale: #fdf5e0;
+  --rose:      #8b2035;
+  --rose-dk:   #5c0f1f;
+  --rose-lt:   #b03050;
+  --text:      #1a120a;
+  --sub:       #6b5040;
+  --white:     #ffffff;
+  --radius:    10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--surface);color:var(--text);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  background:rgba(15,12,10,.96);
+  border-bottom:1px solid rgba(192,154,58,.35);
+  backdrop-filter:blur(12px);
+  transition:background .3s;
+}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold-lt);line-height:1.2;}
+.nav-name span{display:block;font-family:'Noto Sans Devanagari',sans-serif;font-size:.68rem;color:rgba(255,255,255,.5);font-weight:400;}
+.nav-links{display:flex;list-style:none;gap:26px;align-items:center;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.75);font-size:.82rem;font-weight:500;letter-spacing:.4px;transition:color .25s;}
+.nav-links a:hover{color:var(--gold-lt);}
+.nav-cta{background:var(--rose)!important;color:#fff!important;padding:8px 18px!important;border-radius:5px;border:1px solid var(--gold)!important;transition:background .25s!important;}
+.nav-cta:hover{background:var(--rose-lt)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold-lt);border-radius:2px;transition:all .3s;}
+.mob-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(10,8,6,.98);padding:20px 5%;z-index:999;border-bottom:1px solid rgba(192,154,58,.3);}
+.mob-menu.open{display:block;}
+.mob-menu a{display:block;color:rgba(255,255,255,.8);text-decoration:none;padding:13px 0;font-size:.95rem;border-bottom:1px solid rgba(192,154,58,.15);transition:color .25s;}
+.mob-menu a:hover{color:var(--gold-lt);}
+
+/* ── HERO ── */
+#home{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:100px 5% 60px;
+  position:relative;overflow:hidden;
+  background:#0a0604;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  opacity:.28;
+}
+.hero-bg img{width:100%;height:100%;object-fit:cover;}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(10,6,4,.92) 0%,rgba(92,15,31,.72) 50%,rgba(10,6,4,.92) 100%);
+}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:820px;}
+.hero-chip{
+  display:inline-block;
+  background:rgba(192,154,58,.15);
+  border:1px solid rgba(192,154,58,.5);
+  color:var(--gold-lt);
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  padding:6px 20px;border-radius:20px;margin-bottom:28px;
+}
+.hero-logo{
+  width:110px;height:110px;border-radius:50%;
+  border:3px solid var(--gold);object-fit:cover;
+  margin:0 auto 24px;display:block;
+  box-shadow:0 0 0 8px rgba(192,154,58,.12),0 0 40px rgba(192,154,58,.3);
+  animation:pulse-ring 3s ease-in-out infinite;
+}
+@keyframes pulse-ring{
+  0%,100%{box-shadow:0 0 0 8px rgba(192,154,58,.12),0 0 30px rgba(192,154,58,.25);}
+  50%{box-shadow:0 0 0 14px rgba(192,154,58,.06),0 0 55px rgba(192,154,58,.45);}
+}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:10px;}
+.hero-h1 em{font-style:normal;color:var(--gold-lt);}
+.hero-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(.95rem,2vw,1.25rem);color:rgba(255,255,255,.55);margin-bottom:22px;}
+.hero-rule{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 22px;}
+.hero-tag{font-size:clamp(.9rem,1.8vw,1.1rem);color:rgba(255,255,255,.75);font-style:italic;margin-bottom:8px;}
+.hero-tag-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.88rem;color:rgba(255,255,255,.45);margin-bottom:38px;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 30px;border-radius:6px;
+  font-size:.88rem;font-weight:600;text-decoration:none;
+  transition:all .28s;letter-spacing:.4px;
+}
+.btn-solid{background:var(--rose);color:#fff;border:2px solid var(--gold);}
+.btn-solid:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,154,58,.35);}
+.btn-outline{background:transparent;color:var(--gold-lt);border:2px solid rgba(192,154,58,.6);}
+.btn-outline:hover{background:rgba(192,154,58,.12);transform:translateY(-2px);}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:52px;flex-wrap:wrap;}
+.stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-lt);display:block;}
+.stat-l{font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1.5px;}
+
+/* ── SECTION COMMONS ── */
+section{padding:88px 5%;}
+.eyebrow{text-align:center;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;text-align:center;color:var(--rose-dk);line-height:1.2;margin-bottom:8px;}
+.sec-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.9rem;color:var(--sub);text-align:center;margin-bottom:52px;}
+.rule{display:block;width:50px;height:2.5px;background:linear-gradient(90deg,var(--rose),var(--gold));margin:14px auto 10px;border-radius:2px;}
+
+/* ── ABOUT ── */
+#about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1100px;margin:0 auto;}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:8px;position:relative;}
+.ap{border-radius:8px;overflow:hidden;}
+.ap img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.ap:hover img{transform:scale(1.06);}
+.ap.tall{grid-row:span 2;}
+.about-badge{
+  position:absolute;bottom:-18px;right:-18px;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--rose);border:3px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;font-size:.65rem;font-weight:600;line-height:1.4;
+  letter-spacing:.5px;
+}
+.about-badge strong{font-family:'Playfair Display',serif;font-size:1.6rem;display:block;color:var(--gold-lt);}
+.about-text h3{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--rose-dk);margin-bottom:18px;}
+.about-text p{color:var(--sub);line-height:1.85;margin-bottom:14px;font-size:.92rem;}
+.about-text .p-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.85rem;color:#999;}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+.feat{display:flex;align-items:center;gap:9px;font-size:.84rem;color:var(--text);font-weight:500;}
+.feat i{color:var(--gold);font-size:.9rem;width:18px;}
+
+/* ── SERVICES ── */
+#services{background:var(--muted);}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;max-width:1200px;margin:0 auto;}
+.svc-card{
+  background:var(--white);border-radius:var(--radius);
+  padding:32px 24px;text-align:center;
+  border:1px solid rgba(192,154,58,.2);border-top:3px solid var(--gold);
+  transition:all .32s;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(139,32,53,.1);border-top-color:var(--rose);}
+.svc-ico{
+  width:62px;height:62px;border-radius:50%;
+  background:var(--gold-pale);border:2px solid rgba(192,154,58,.4);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;font-size:1.5rem;color:var(--rose);
+  transition:all .3s;
+}
+.svc-card:hover .svc-ico{background:var(--rose);color:#fff;border-color:var(--rose);}
+.svc-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--rose-dk);margin-bottom:5px;}
+.svc-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.75rem;color:var(--gold);display:block;margin-bottom:10px;}
+.svc-card p{font-size:.84rem;color:var(--sub);line-height:1.7;}
+
+/* ── GALLERY ── */
+#gallery{background:var(--ink);padding:88px 5%;}
+#gallery .sec-title{color:var(--gold-lt);}
+#gallery .sec-hi{color:rgba(255,255,255,.4);}
+#gallery .eyebrow{color:rgba(192,154,58,.8);}
+
+.gal-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+.gtab{
+  padding:8px 20px;border-radius:20px;font-size:.78rem;font-weight:600;
+  cursor:pointer;border:1px solid rgba(192,154,58,.4);color:rgba(255,255,255,.6);
+  background:transparent;transition:all .25s;
+}
+.gtab.active,.gtab:hover{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+
+.gal-grid{
+  columns:4;column-gap:10px;
+  max-width:1200px;margin:0 auto;
+}
+.gal-item{
+  break-inside:avoid;margin-bottom:10px;
+  border-radius:8px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.gal-item img{width:100%;display:block;transition:transform .5s;}
+.gal-item:hover img{transform:scale(1.06);}
+.gal-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(92,15,31,.75) 0%,transparent 55%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:14px;
+  color:#fff;font-size:.78rem;font-weight:500;
+}
+.gal-item:hover .gal-ov{opacity:1;}
+.lightbox{display:none;position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lb-img{max-width:90vw;max-height:88vh;border-radius:8px;border:2px solid rgba(192,154,58,.4);}
+.lb-close{position:absolute;top:20px;right:24px;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none;line-height:1;}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(192,154,58,.2);border:1px solid rgba(192,154,58,.4);color:var(--gold-lt);font-size:1.5rem;width:46px;height:46px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s;}
+.lb-prev:hover,.lb-next:hover{background:rgba(192,154,58,.4);}
+.lb-prev{left:20px;}
+.lb-next{right:20px;}
+.lb-caption{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:.78rem;letter-spacing:1px;}
+
+/* ── PACKAGES ── */
+#packages{background:var(--surface);}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;max-width:1100px;margin:0 auto;}
+.pkg{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1.5px solid rgba(192,154,58,.2);transition:all .32s;position:relative;}
+.pkg.hot{border-color:var(--gold);transform:scale(1.035);box-shadow:0 20px 50px rgba(139,32,53,.15);}
+.pkg:hover{transform:scale(1.03);box-shadow:0 16px 40px rgba(192,154,58,.14);}
+.pkg.hot:hover{transform:scale(1.045);}
+.pkg-pop{position:absolute;top:14px;right:14px;background:var(--gold);color:var(--ink);font-size:.65rem;font-weight:700;padding:4px 12px;border-radius:12px;letter-spacing:1px;text-transform:uppercase;}
+.pkg-head{background:linear-gradient(135deg,var(--rose-dk),var(--rose));padding:28px 26px 22px;text-align:center;color:#fff;}
+.pkg.hot .pkg-head{background:linear-gradient(135deg,#3d0a12,var(--rose-dk));}
+.pkg-head h3{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:4px;}
+.pkg-head .phi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.75rem;color:rgba(255,255,255,.55);display:block;margin-bottom:16px;}
+.pkg-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold-lt);}
+.pkg-price sup{font-size:1rem;}
+.pkg-price .per{font-size:.8rem;font-weight:400;color:rgba(255,255,255,.5);}
+.pkg-body{padding:22px 26px 26px;}
+.pkg-list{list-style:none;margin-bottom:22px;}
+.pkg-list li{padding:8px 0;border-bottom:1px solid rgba(192,154,58,.1);font-size:.84rem;color:var(--text);display:flex;align-items:center;gap:9px;}
+.pkg-list li i{font-size:.8rem;width:15px;}
+.pkg-list li .ok{color:var(--gold);}
+.pkg-list li .no{color:#ccc;}
+.btn-book{display:block;text-align:center;padding:13px;background:linear-gradient(135deg,var(--rose),var(--rose-dk));color:#fff;text-decoration:none;border-radius:6px;font-weight:600;font-size:.86rem;transition:all .28s;border:2px solid transparent;}
+.btn-book:hover{background:transparent;border-color:var(--rose);color:var(--rose);}
+.pkg.hot .btn-book{background:linear-gradient(135deg,var(--gold),var(--gold-lt));color:var(--ink);}
+.pkg.hot .btn-book:hover{background:transparent;border-color:var(--gold);color:var(--gold);}
+
+/* ── TESTIMONIAL ── */
+#testimonials{background:var(--rose-dk);padding:80px 5%;}
+#testimonials .sec-title{color:var(--gold-lt);}
+#testimonials .sec-hi{color:rgba(255,255,255,.45);}
+#testimonials .eyebrow{color:rgba(192,154,58,.7);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;max-width:1000px;margin:0 auto;}
+.tcard{background:rgba(255,255,255,.06);border:1px solid rgba(192,154,58,.25);border-radius:var(--radius);padding:26px 24px;}
+.stars{color:var(--gold-lt);font-size:.9rem;margin-bottom:12px;letter-spacing:2px;}
+.tcard p{font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.75;font-style:italic;margin-bottom:16px;}
+.tcard .t-name{font-weight:600;color:var(--gold-lt);font-size:.85rem;}
+.tcard .t-event{font-size:.75rem;color:rgba(255,255,255,.4);}
+
+/* ── CONTACT ── */
+#contact{background:var(--white);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;max-width:1100px;margin:0 auto;}
+.ci-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rose-dk);margin-bottom:22px;}
+.ci-list{display:flex;flex-direction:column;gap:18px;}
+.ci{display:flex;align-items:flex-start;gap:14px;}
+.ci-icon{width:44px;height:44px;background:var(--gold-pale);border:2px solid rgba(192,154,58,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--rose);font-size:.95rem;flex-shrink:0;}
+.ci h4{font-size:.72rem;color:var(--gold);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.ci p,.ci a{font-size:.9rem;color:var(--text);text-decoration:none;line-height:1.5;}
+.ci a:hover{color:var(--rose);}
+.socials{display:flex;gap:10px;margin-top:26px;}
+.socials a{width:42px;height:42px;border:2px solid rgba(192,154,58,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;font-size:1rem;transition:all .28s;}
+.socials a:hover{background:var(--gold);color:var(--ink);transform:translateY(-3px);}
+.cf-wrap{background:var(--muted);border:1px solid rgba(192,154,58,.2);border-radius:var(--radius);padding:34px;}
+.cf-wrap h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--rose-dk);margin-bottom:22px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:.74rem;font-weight:600;color:var(--text);margin-bottom:6px;letter-spacing:.4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 13px;border:1.5px solid rgba(192,154,58,.25);border-radius:5px;background:var(--white);color:var(--text);font-family:'Inter',sans-serif;font-size:.87rem;transition:border-color .25s;outline:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,154,58,.1);}
+.fg textarea{resize:vertical;min-height:95px;}
+.btn-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--rose),var(--rose-dk));color:#fff;border:2px solid var(--gold);border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .28s;font-family:'Inter',sans-serif;letter-spacing:.4px;}
+.btn-submit:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.55);text-align:center;padding:36px 5%;border-top:1px solid rgba(192,154,58,.3);}
+.f-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold-lt);margin-bottom:6px;}
+.f-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:.78rem;color:rgba(255,255,255,.35);margin-bottom:14px;}
+.f-links{display:flex;justify-content:center;gap:22px;margin:14px 0;flex-wrap:wrap;}
+.f-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.8rem;transition:color .25s;}
+.f-links a:hover{color:var(--gold-lt);}
+.f-socials{display:flex;justify-content:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+.f-socials a{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);text-decoration:none;font-size:.76rem;transition:all .25s;}
+.f-socials a:hover{border-color:var(--gold);color:#fff;}
+.f-copy{font-size:.72rem;color:rgba(255,255,255,.25);margin-top:14px;}
+
+/* ── WA FLOAT ── */
+.wa-btn{
+  position:fixed;bottom:26px;right:26px;z-index:2000;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.55rem;text-decoration:none;
+  box-shadow:0 6px 20px rgba(37,211,102,.45);
+  animation:wa-bounce 2.8s ease-in-out infinite;
+}
+.wa-btn:hover{transform:scale(1.12);}
+@keyframes wa-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:40px;}
+  .about-photos{height:340px;}
+  .gal-grid{columns:3;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:64px 5%;}
+  .frow{grid-template-columns:1fr;}
+  .feats{grid-template-columns:1fr;}
+  .pkg.hot{transform:none;}
+  .hero-stats{gap:24px;}
+  .gal-grid{columns:2;}
+  .testi-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .gal-grid{columns:1;}
+  .hero-btns{flex-direction:column;align-items:center;}
+  .wa-btn{bottom:16px;right:16px;width:50px;height:50px;font-size:1.3rem;}
+  .lb-prev{left:8px;}
+  .lb-next{right:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">
+    <img src="logo.jpg" alt="Logo" class="nav-logo" onerror="this.src='g15.jpg'">
+    <div class="nav-name">S.S Tent Services<span>स.स टेंट सर्विसेज</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#home" onclick="toggleMob()">Home</a>
+  <a href="#about" onclick="toggleMob()">About</a>
+  <a href="#services" onclick="toggleMob()">Services</a>
+  <a href="#gallery" onclick="toggleMob()">Gallery</a>
+  <a href="#packages" onclick="toggleMob()">Packages</a>
+  <a href="#contact" onclick="toggleMob()">📞 Book Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg">
+    <img src="g9.jpg" alt="">
+    <img src="g12.jpg" alt="">
+    <img src="g14.jpg" alt="">
+  </div>
+  <div class="hero-content">
+    <div class="hero-chip">✦ Salempur · Deoria · Uttar Pradesh ✦</div>
+    <img src="logo.jpg" alt="S.S Tent Services" class="hero-logo" onerror="this.src='g15.jpg'">
+    <h1 class="hero-h1"><em>S.S</em> Tent Services</h1>
+    <p class="hero-hi">स.स टेंट सर्विसेज</p>
+    <div class="hero-rule"></div>
+    <p class="hero-tag">"Where Every Celebration Becomes a Beautiful Memory"</p>
+    <p class="hero-tag-hi">हर खुशी को यादगार बनाने का वादा</p>
+    <div class="hero-btns">
+      <a href="https://api.whatsapp.com/send?phone=9415827642" class="btn-a btn-solid" target="_blank"><i class="fa-brands fa-whatsapp"></i> Book on WhatsApp</a>
+      <a href="#gallery" class="btn-a btn-outline"><i class="fa-solid fa-images"></i> View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-n">500+</span><span class="stat-l">Events Done</span></div>
+      <div><span class="stat-n">15+</span><span class="stat-l">Yrs Experience</span></div>
+      <div><span class="stat-n">5.0 ⭐</span><span class="stat-l">Rating</span></div>
+      <div><span class="stat-n">100%</span><span class="stat-l">Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="eyebrow">Our Story • हमारे बारे में</p>
+  <h2 class="sec-title">Salempur's Trusted Event Partner</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">Near: Dhanouti Lala, Thengwal Dubey, Salempur, Deoria</p>
+  <div class="about-grid">
+    <div class="about-photos reveal">
+      <div class="ap tall"><img src="g9.jpg" alt="Stage decoration"></div>
+      <div class="ap"><img src="g1.jpg" alt="LED lighting"></div>
+      <div class="ap"><img src="g8.jpg" alt="Tent setup"></div>
+      <div class="about-badge"><strong>5.0</strong>⭐ Google<br>Rating</div>
+    </div>
+    <div class="about-text reveal">
+      <h3>S.S Tent Services — Aapki Khushi, Hamari Zimmedari</h3>
+      <p>We are Salempur's most trusted wedding and event management company, specializing in booking and complete setup for marriages and all kinds of parties. Every event we handle is treated with personal care and creative dedication.</p>
+      <p class="p-hi">हम शादी-विवाह और पार्टियों के लिए टेंट, सजावट, लाइटिंग और पूरी व्यवस्था करते हैं। सालेमपुर, देवरिया क्षेत्र में हमारी सेवाएं सबसे भरोसेमंद हैं।</p>
+      <p>From grand wedding mandaps with floral stages to intimate birthday setups with balloon decorations — our experienced team handles every detail so you can enjoy your special day stress-free.</p>
+      <div class="feats">
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>Experienced Team</div>
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>On-time Delivery</div>
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>Premium LED Lighting</div>
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>Best Price Guaranteed</div>
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>All UP Coverage</div>
+        <div class="feat"><i class="fa-solid fa-circle-check"></i>24/7 Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="eyebrow">What We Offer • हमारी सेवाएं</p>
+  <h2 class="sec-title">Our Services</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">शादी और हर पार्टी के लिए सम्पूर्ण व्यवस्था</p>
+  <div class="svc-grid">
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-ring"></i></div><h3>Wedding Tent</h3><span class="svc-hi">शादी तंबू सेवा</span><p>Royal mandaps, shamianas, and complete wedding tent setup with premium cloth decorations for your special day.</p></div>
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Stage Decoration</h3><span class="svc-hi">स्टेज सजावट</span><p>Floral stage setups, royal sofa arrangements, backdrop decorations to create a picture-perfect mandap.</p></div>
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-lightbulb"></i></div><h3>LED Lighting</h3><span class="svc-hi">रोशनी व्यवस्था</span><p>Blue LED curtain lights, fairy lights, chandeliers and full building illumination for a magical night ambiance.</p></div>
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-couch"></i></div><h3>Furniture & Seating</h3><span class="svc-hi">फर्नीचर और बैठक</span><p>Premium white sofas, covered chairs, tables and complete luxury furniture arrangements for all guests.</p></div>
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-cake-candles"></i></div><h3>Birthday & Parties</h3><span class="svc-hi">जन्मदिन और पार्टी</span><p>Balloon decorations, colorful tent setups, and themed arrangements for birthdays and private celebrations.</p></div>
+    <div class="svc-card reveal"><div class="svc-ico"><i class="fa-solid fa-calendar-check"></i></div><h3>Full Event Planning</h3><span class="svc-hi">पूर्ण इवेंट प्लानिंग</span><p>End-to-end event management — booking, planning, complete setup and on-day coordination for stress-free events.</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="eyebrow">Our Real Work • हमारे असली काम</p>
+  <h2 class="sec-title">Event Gallery</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">हमारे पिछले कार्यक्रमों की असली तस्वीरें</p>
+
+  <div class="gal-tabs">
+    <button class="gtab active" onclick="filterGal('all',this)">All</button>
+    <button class="gtab" onclick="filterGal('stage',this)">Stage Decor</button>
+    <button class="gtab" onclick="filterGal('lighting',this)">Lighting</button>
+    <button class="gtab" onclick="filterGal('tent',this)">Tent & Venue</button>
+  </div>
+
+  <div class="gal-grid" id="galGrid">
+    <div class="gal-item" data-cat="stage" onclick="openLB(0)"><img src="g9.jpg" alt="Floral wedding stage"><div class="gal-ov">Floral Wedding Stage</div></div>
+    <div class="gal-item" data-cat="lighting" onclick="openLB(1)"><img src="g1.jpg" alt="Blue LED lighting"><div class="gal-ov">Blue LED Curtain Lights</div></div>
+    <div class="gal-item" data-cat="stage" onclick="openLB(2)"><img src="g4.jpg" alt="Green stage decor"><div class="gal-ov">Royal Stage Setup</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(3)"><img src="g14.jpg" alt="Venue corridor"><div class="gal-ov">Decorated Venue Corridor</div></div>
+    <div class="gal-item" data-cat="stage" onclick="openLB(4)"><img src="g10.jpg" alt="Floral stage close"><div class="gal-ov">Grand Floral Mandap</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(5)"><img src="g2.jpg" alt="Balloon tent"><div class="gal-ov">Balloon Party Setup</div></div>
+    <div class="gal-item" data-cat="stage" onclick="openLB(6)"><img src="g12.jpg" alt="White sofa stage"><div class="gal-ov">Elegant Stage & Sofa</div></div>
+    <div class="gal-item" data-cat="lighting" onclick="openLB(7)"><img src="g7.jpg" alt="Blue LED exterior"><div class="gal-ov">LED Exterior Decor</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(8)"><img src="g3.jpg" alt="Wedding night venue"><div class="gal-ov">Wedding Night Venue</div></div>
+    <div class="gal-item" data-cat="stage" onclick="openLB(9)"><img src="g13.jpg" alt="Stage full view"><div class="gal-ov">Full Stage View</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(10)"><img src="g5.jpg" alt="Party with guests"><div class="gal-ov">Guest Seating Setup</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(11)"><img src="g16.jpg" alt="Venue setup"><div class="gal-ov">Venue Decoration</div></div>
+    <div class="gal-item" data-cat="stage" onclick="openLB(12)"><img src="g11.jpg" alt="Sofa stage detail"><div class="gal-ov">Floral Stage Detail</div></div>
+    <div class="gal-item" data-cat="tent" onclick="openLB(13)"><img src="g17.jpg" alt="White sofa furniture"><div class="gal-ov">Luxury Sofa Setup</div></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLB()">×</button>
+  <button class="lb-prev" onclick="lbNav(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1)"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <p class="eyebrow">Choose Your Plan • पैकेज चुनें</p>
+  <h2 class="sec-title">Event Packages</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">हर बजट के लिए सर्वश्रेष्ठ पैकेज उपलब्ध</p>
+  <div class="pkg-grid">
+    <div class="pkg reveal">
+      <div class="pkg-head"><h3>Basic</h3><span class="phi">बेसिक पैकेज</span><div class="pkg-price"><sup>₹</sup>15,000<span class="per"> / event</span></div></div>
+      <div class="pkg-body">
+        <ul class="pkg-list">
+          <li><i class="fa-solid fa-check ok"></i>Standard Tent Setup</li>
+          <li><i class="fa-solid fa-check ok"></i>Basic Lighting</li>
+          <li><i class="fa-solid fa-check ok"></i>Chair & Table Arrangement</li>
+          <li><i class="fa-solid fa-check ok"></i>Up to 100 Guests</li>
+          <li><i class="fa-solid fa-check ok"></i>1 Day Setup</li>
+          <li><i class="fa-solid fa-xmark no"></i>Stage Decoration</li>
+          <li><i class="fa-solid fa-xmark no"></i>LED Lighting</li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=9415827642&text=Hello!%20Basic%20Package%20inquiry." class="btn-book" target="_blank">Book Basic</a>
+      </div>
+    </div>
+    <div class="pkg hot reveal">
+      <div class="pkg-pop">⭐ Most Popular</div>
+      <div class="pkg-head"><h3>Premium</h3><span class="phi">प्रीमियम पैकेज</span><div class="pkg-price"><sup>₹</sup>35,000<span class="per"> / event</span></div></div>
+      <div class="pkg-body">
+        <ul class="pkg-list">
+          <li><i class="fa-solid fa-check ok"></i>Royal Tent & Shamiana</li>
+          <li><i class="fa-solid fa-check ok"></i>LED & Fairy Lighting</li>
+          <li><i class="fa-solid fa-check ok"></i>Premium White Sofa</li>
+          <li><i class="fa-solid fa-check ok"></i>Up to 300 Guests</li>
+          <li><i class="fa-solid fa-check ok"></i>Floral Stage Decoration</li>
+          <li><i class="fa-solid fa-check ok"></i>Balloon Decor</li>
+          <li><i class="fa-solid fa-check ok"></i>2 Day Setup</li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=9415827642&text=Hello!%20Premium%20Package%20inquiry." class="btn-book" target="_blank">Book Premium</a>
+      </div>
+    </div>
+    <div class="pkg reveal">
+      <div class="pkg-head"><h3>Royal</h3><span class="phi">रॉयल पैकेज</span><div class="pkg-price"><sup>₹</sup>60,000<span class="per"> / event</span></div></div>
+      <div class="pkg-body">
+        <ul class="pkg-list">
+          <li><i class="fa-solid fa-check ok"></i>Grand Royal Mandap</li>
+          <li><i class="fa-solid fa-check ok"></i>Full LED Illumination</li>
+          <li><i class="fa-solid fa-check ok"></i>Luxury Sofa + Furniture</li>
+          <li><i class="fa-solid fa-check ok"></i>Unlimited Guests</li>
+          <li><i class="fa-solid fa-check ok"></i>Grand Floral Stage</li>
+          <li><i class="fa-solid fa-check ok"></i>Event Coordinator</li>
+          <li><i class="fa-solid fa-check ok"></i>3 Day Full Setup</li>
+        </ul>
+        <a href="https://api.whatsapp.com/send?phone=9415827642&text=Hello!%20Royal%20Package%20inquiry." class="btn-book" target="_blank">Book Royal</a>
+      </div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:26px;color:var(--sub);font-size:.82rem;">* Starting prices. Final quote based on event size & requirements. Custom packages available — call us!<br><span style="font-family:'Noto Sans Devanagari',sans-serif;">* कस्टम पैकेज के लिए सीधे कॉल करें — 094158 27642</span></p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="eyebrow">Reviews • समीक्षाएं</p>
+  <h2 class="sec-title">What Our Clients Say</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">हमारे ग्राहकों की खुशी, हमारी सबसे बड़ी उपलब्धि</p>
+  <div class="testi-grid">
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Bahut hi sundar saajaawat ki. Shaadi ke liye jo humne socha tha, ussse bhi zyada achha bana. Pura setup time pe ready tha."</p>
+      <span class="t-name">Ramesh Verma</span><br>
+      <span class="t-event">Wedding — Salempur, 2024</span>
+    </div>
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p>"SS Tent Services ne hamare bete ki shaadi ko bahut yadgaar bana diya. LED lights, floral stage — sab kuch perfect tha. Highly recommended!"</p>
+      <span class="t-name">Sushila Devi</span><br>
+      <span class="t-event">Wedding — Deoria, 2024</span>
+    </div>
+    <div class="tcard reveal">
+      <div class="stars">★★★★★</div>
+      <p>"Birthday party ke liye booking ki thi. Balloon decoration aur seating arrangement bahut professional tha. Price bhi reasonable hai."</p>
+      <span class="t-name">Priya Singh</span><br>
+      <span class="t-event">Birthday Party — 2023</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="eyebrow">Get In Touch • संपर्क करें</p>
+  <h2 class="sec-title">Book Your Event</h2>
+  <span class="rule"></span>
+  <p class="sec-hi">आज ही बुकिंग करें और अपनी खुशियों को यादगार बनाएं</p>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <h3 class="ci-title">Let's Plan Your Dream Event</h3>
+      <div class="ci-list">
+        <div class="ci"><div class="ci-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Call / WhatsApp</h4><a href="tel:+919415827642">+91 94158 27642</a></div></div>
+        <div class="ci"><div class="ci-icon"><i class="fa-solid fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:sstentservices@gmail.com">sstentservices@gmail.com</a></div></div>
+        <div class="ci"><div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div><div><h4>Location</h4><p>Near Dhanouti Lala, Thengwal Dubey<br>Salempur, Deoria, UP</p></div></div>
+        <div class="ci"><div class="ci-icon"><i class="fa-solid fa-clock"></i></div><div><h4>Working Hours</h4><p>Mon – Sun: 8:00 AM – 9:00 PM</p></div></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/sstentservices/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="http://facebook.com/vinodkushwaha2745/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://api.whatsapp.com/send?phone=9415827642" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="cf-wrap reveal">
+      <h3>Send Booking Enquiry</h3>
+      <div class="frow">
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Ramesh Kumar" id="fn"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" id="fp"></div>
+      </div>
+      <div class="fg"><label>Event Type</label>
+        <select id="fe"><option value="">-- Select Event --</option><option>Shaadi / Wedding</option><option>Birthday Party</option><option>Ring Ceremony</option><option>Reception Party</option><option>Other</option></select>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Event Date</label><input type="date" id="fd"></div>
+        <div class="fg"><label>No. of Guests</label><input type="number" placeholder="200" id="fg2"></div>
+      </div>
+      <div class="fg"><label>Message (Optional)</label><textarea placeholder="Tell us about your event requirements..." id="fm"></textarea></div>
+      <button class="btn-submit" onclick="sendWA()"><i class="fa-brands fa-whatsapp"></i> &nbsp;Send via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">S.S Tent Services ✦ स.स टेंट सर्विसेज</div>
+  <div class="f-hi">शादी और हर पार्टी के लिए सम्पूर्ण व्यवस्था — सालेमपुर, देवरिया, उत्तर प्रदेश</div>
+  <div class="f-links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+    <a href="#gallery">Gallery</a><a href="#packages">Packages</a><a href="#contact">Contact</a>
+  </div>
+  <div class="f-socials">
+    <a href="https://www.instagram.com/sstentservices/" target="_blank"><i class="fa-brands fa-instagram" style="color:#E1306C;"></i> @sstentservices</a>
+    <a href="http://facebook.com/vinodkushwaha2745/" target="_blank"><i class="fa-brands fa-facebook-f" style="color:#1877F2;"></i> Facebook</a>
+    <a href="https://api.whatsapp.com/send?phone=9415827642" target="_blank"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp</a>
+  </div>
+  <p style="font-size:.78rem;color:rgba(255,255,255,.35);">📞 +91 94158 27642 &nbsp;|&nbsp; 📧 sstentservices@gmail.com &nbsp;|&nbsp; 📍 Salempur, Deoria UP</p>
+  <div class="f-copy">© 2025 S.S Tent Services. All rights reserved. | Designed with ❤️</div>
+</footer>
+
+<a href="https://api.whatsapp.com/send?phone=9415827642&text=Hello!%20I%20want%20to%20book%20my%20event." class="wa-btn" target="_blank" title="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').style.background=window.scrollY>50?'rgba(8,5,3,.99)':'rgba(15,12,10,.96)';
+  });
+
+  function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');}
+  document.addEventListener('click',e=>{
+    const m=document.getElementById('mobMenu');
+    if(!m.contains(e.target)&&!document.querySelector('.hamburger').contains(e.target))m.classList.remove('open');
+  });
+
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  function filterGal(cat,btn){
+    document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gal-item').forEach(item=>{
+      item.style.display=(cat==='all'||item.dataset.cat===cat)?'block':'none';
+    });
+  }
+
+  const lbData=[
+    {src:'g9.jpg',cap:'Floral Wedding Stage'},
+    {src:'g1.jpg',cap:'Blue LED Curtain Lights'},
+    {src:'g4.jpg',cap:'Royal Stage Setup'},
+    {src:'g14.jpg',cap:'Decorated Venue Corridor'},
+    {src:'g10.jpg',cap:'Grand Floral Mandap'},
+    {src:'g2.jpg',cap:'Balloon Party Setup'},
+    {src:'g12.jpg',cap:'Elegant Stage & Sofa'},
+    {src:'g7.jpg',cap:'LED Exterior Decor'},
+    {src:'g3.jpg',cap:'Wedding Night Venue'},
+    {src:'g13.jpg',cap:'Full Stage View'},
+    {src:'g5.jpg',cap:'Guest Seating Setup'},
+    {src:'g16.jpg',cap:'Venue Decoration'},
+    {src:'g11.jpg',cap:'Floral Stage Detail'},
+    {src:'g17.jpg',cap:'Luxury Sofa Setup'}
+  ];
+  let lbIdx=0;
+  function openLB(i){
+    lbIdx=i;
+    document.getElementById('lbImg').src=lbData[i].src;
+    document.getElementById('lbCaption').textContent=lbData[i].cap+' · '+(i+1)+' / '+lbData.length;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLB(){document.getElementById('lightbox').classList.remove('open');}
+  function lbNav(d){
+    lbIdx=(lbIdx+d+lbData.length)%lbData.length;
+    document.getElementById('lbImg').src=lbData[lbIdx].src;
+    document.getElementById('lbCaption').textContent=lbData[lbIdx].cap+' · '+(lbIdx+1)+' / '+lbData.length;
+  }
+  document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===document.getElementById('lightbox'))closeLB();});
+  document.addEventListener('keydown',e=>{
+    if(document.getElementById('lightbox').classList.contains('open')){
+      if(e.key==='ArrowLeft')lbNav(-1);
+      if(e.key==='ArrowRight')lbNav(1);
+      if(e.key==='Escape')closeLB();
+    }
+  });
+
+  function sendWA(){
+    const n=document.getElementById('fn').value||'Not given';
+    const p=document.getElementById('fp').value||'Not given';
+    const e=document.getElementById('fe').value||'Not given';
+    const d=document.getElementById('fd').value||'Not given';
+    const g=document.getElementById('fg2').value||'Not given';
+    const m=document.getElementById('fm').value||'';
+    const txt=`Hello S.S Tent Services! 🎉\n\n*Booking Enquiry*\n👤 Name: ${n}\n📞 Phone: ${p}\n🎊 Event: ${e}\n📅 Date: ${d}\n👥 Guests: ${g}\n💬 Message: ${m}\n\nPlease confirm availability.`;
+    window.open('https://api.whatsapp.com/send?phone=9415827642&text='+encodeURIComponent(txt),'_blank');
+  }
+</script>
+</body>
+</html>
